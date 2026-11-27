@@ -1,0 +1,19 @@
+TP N°1 — Étape 08 : rc4
+Répertoire : /home/anouar/tp/tp1-openssl-symmetric-encryption
+
+$ bash -c openssl\ enc\ -list\ -provider\ legacy\ -provider\ default\ \|\ grep\ -E\ \'\(\^\|\[\[:space:\]\]\)-rc4\(\[\[:space:\]\]\|\$\)\'
+-rc2-ofb                   -rc4                       -rc4-40                   
+
+$ openssl enc -rc4 -provider legacy -provider default -e -pbkdf2 -md sha256 -pass pass:tp1-mundiapolis-2026-throwaway -in files/message -out files/message_rc4.enc
+
+$ openssl enc -rc4 -provider legacy -provider default -d -pbkdf2 -md sha256 -pass pass:tp1-mundiapolis-2026-throwaway -in files/message_rc4.enc -out files/message_rc4.dec
+
+$ cmp files/message files/message_rc4.dec
+
+$ sha256sum files/message files/message_rc4.dec
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message_rc4.dec
+
+$ wc -c files/message_rc4.enc
+132 files/message_rc4.enc
+

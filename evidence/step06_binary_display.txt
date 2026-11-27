@@ -1,0 +1,18 @@
+TP N°1 — Étape 06 : binary_display
+Répertoire : /home/anouar/tp/tp1-openssl-symmetric-encryption
+
+$ cat files/message.enc > evidence/step06_cat_raw.bin
+Sortie binaire brute conservée dans evidence/step06_cat_raw.bin.
+$ bash -c cat\ -v\ files/message.enc
+Salted__^P<M-^@M-Af4M-^E^^_M-i^DM-^NZ^HPZM-^RM-^FM-^BM-{M-xM-"M-xAqM-^JM-Y7^]M-^F^GOM-fXM-/M-?'M-?C,M-^K^Xc@^@M-^\M- ^MM-`^[M-Mb^YVM-:M-^SM-L9:M-4^Y,nB[M-d\CM-8M-zM-^]%M-j#rN^KM-^MM-D+}k+1M-4vw^]M-^HM-;M-4^PM-^WM-9^_M-g^NpM-^MM-PM-WM-^J^PM-&M-<zM-^U^DM-eX1M-tM-.lM-^])c^_7M-^RCM-^IM-^Q7UM-vM-^NM-W
+$ xxd files/message.enc
+00000000: 5361 6c74 6564 5f5f 103c 80c1 6634 855e  Salted__.<..f4.^
+00000010: 1fe9 048e 5a08 505a 9286 82fb f8a2 f841  ....Z.PZ.......A
+00000020: 718a d937 1d86 074f e658 afbf 27bf 432c  q..7...O.X..'.C,
+00000030: 8b18 6340 009c a00d e01b cd62 1956 ba93  ..c@.......b.V..
+00000040: cc39 3ab4 192c 6e42 5be4 5c43 b8fa 9d25  .9:..,nB[.\C...%
+00000050: ea23 724e 0b8d c42b 7d6b 2b31 b476 771d  .#rN...+}k+1.vw.
+00000060: 88bb b410 97b9 1fe7 0e70 8dd0 d78a 10a6  .........p......
+00000070: bc7a 9504 e558 31f4 ae6c 9d29 631f 3792  .z...X1..l.)c.7.
+00000080: 4389 9137 55f6 8ed7                      C..7U...
+

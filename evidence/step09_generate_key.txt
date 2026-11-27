@@ -1,0 +1,14 @@
+TP N°1 — Étape 09 : generate_key
+Répertoire : /home/anouar/tp/tp1-openssl-symmetric-encryption
+
+$ openssl rand -out files/Key 64
+
+$ wc -c files/Key
+64 files/Key
+
+$ bash -c printf\ \'Taille\ en\ bits\ :\ \'\;\ expr\ \$\(wc\ -c\ \<\ files/Key\)\ \\\*\ 8
+Taille en bits : 512
+
+$ sha256sum files/Key
+ccb0d149dccaa8af55113ce07621a29e08f3e46750b0949e3bf171b27c3015f1  files/Key
+

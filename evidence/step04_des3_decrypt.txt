@@ -1,0 +1,13 @@
+TP N°1 — Étape 04 : des3_decrypt
+Répertoire : /home/anouar/tp/tp1-openssl-symmetric-encryption
+
+$ openssl enc -des-ede3-cbc -d -pbkdf2 -md sha256 -pass pass:tp1-mundiapolis-2026-throwaway -in files/message.enc -out files/message.dec
+
+$ cat files/message.dec
+Bonjour tout le monde !
+Ce document est utilisé pour tester le chiffrement/déchiffrement symétrique
+avec OpenSSL
+
+$ ls -l files/message.dec
+-rw-r--r--. 1 anouar anouar 116 Nov 27 11:11 files/message.dec
+

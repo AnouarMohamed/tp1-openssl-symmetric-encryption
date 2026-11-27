@@ -1,0 +1,11 @@
+TP N°1 — Étape 05 : des3_verify
+Répertoire : /home/anouar/tp/tp1-openssl-symmetric-encryption
+
+$ diff files/message files/message.dec
+
+$ cmp files/message files/message.dec
+
+$ sha256sum files/message files/message.dec
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message.dec
+

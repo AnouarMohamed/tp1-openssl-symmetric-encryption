@@ -1,0 +1,21 @@
+$ sha256sum files/message files/message.dec files/message_a.dec files/message_rc4.dec files/message_aes.dec files/Key
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message.dec
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message_a.dec
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message_rc4.dec
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message_aes.dec
+11771a58c1c7b05b679d26d260e66b4808cea85e7e8a0671959716fc31a69d11  files/Key
+
+$ wc -c files/*
+  64 files/Key
+ 116 files/message
+ 116 files/message.dec
+ 136 files/message.enc
+ 116 files/message_a.dec
+ 187 files/message_a.enc
+ 116 files/message_aes.dec
+ 128 files/message_aes.enc
+ 136 files/message_again.enc
+ 116 files/message_rc4.dec
+ 132 files/message_rc4.enc
+1363 total

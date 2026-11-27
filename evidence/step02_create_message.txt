@@ -1,0 +1,16 @@
+TP N°1 — Étape 02 : create_message
+Répertoire : /home/anouar/tp/tp1-openssl-symmetric-encryption
+
+$ bash -c printf\ \'%s\\n\'\ \'Bonjour\ tout\ le\ monde\ \!\'\ \'Ce\ document\ est\ utilisé\ pour\ tester\ le\ chiffrement/déchiffrement\ symétrique\'\ \'avec\ OpenSSL\'\ \>\ files/message
+
+$ cat files/message
+Bonjour tout le monde !
+Ce document est utilisé pour tester le chiffrement/déchiffrement symétrique
+avec OpenSSL
+
+$ ls -l files/message
+-rw-r--r--. 1 anouar anouar 116 Nov 27 11:11 files/message
+
+$ wc -c files/message
+116 files/message
+

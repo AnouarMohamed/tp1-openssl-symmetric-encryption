@@ -1,0 +1,22 @@
+TP N°1 — Étape 10 : aes_key_file
+Répertoire : /home/anouar/tp/tp1-openssl-symmetric-encryption
+
+$ xxd -p -c 256 files/Key  # 32 premiers octets = clé, 16 suivants = IV
+Clé AES-256 et IV dérivés des octets du fichier Key.
+$ openssl enc -aes-256-cbc -e -nosalt -K a30a55e75fc23bdb698427ff00303dd7d701c62d2c4e3b7c9055b865290fb914 -iv 1dcd5c275d9f22c65a1dad11bbfc4236 -in files/message -out files/message_aes.enc
+
+$ openssl enc -aes-256-cbc -d -nosalt -K a30a55e75fc23bdb698427ff00303dd7d701c62d2c4e3b7c9055b865290fb914 -iv 1dcd5c275d9f22c65a1dad11bbfc4236 -in files/message_aes.enc -out files/message_aes.dec
+
+$ cmp files/message files/message_aes.dec
+
+$ sha256sum files/message files/message_aes.dec
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message
+62f93618671c62a82242440d9ca5b6d52c1cdbd96e0ba9a32f9935d27552cb72  files/message_aes.dec
+
+$ wc -c files/message_aes.enc
+128 files/message_aes.enc
+
+$ xxd -l 32 files/message_aes.enc
+00000000: 2f5b b16f e0fc 966e a94c 1e58 e8fe 1f0f  /[.o...n.L.X....
+00000010: cceb 94bf 06f7 5a71 bde4 f04c 26b2 378f  ......Zq...L&.7.
+

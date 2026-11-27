@@ -1,0 +1,25 @@
+TP N°1 — Étape 03 : des3_encrypt
+Répertoire : /home/anouar/tp/tp1-openssl-symmetric-encryption
+
+$ bash -c openssl\ enc\ -list\ \|\ grep\ -E\ \'\(\^\|\[\[:space:\]\]\)-\(des-ede3-cbc\|des3\)\(\[\[:space:\]\]\|\$\)\'
+-des-ede3                  -des-ede3-cbc              -des-ede3-cfb             
+-des-ede3-ofb              -des-ofb                   -des3                     
+
+$ openssl enc -des-ede3-cbc -e -pbkdf2 -md sha256 -pass pass:tp1-mundiapolis-2026-throwaway -in files/message -out files/message.enc
+
+$ ls -l files/message.enc
+-rw-r--r--. 1 anouar anouar 136 Nov 27 11:11 files/message.enc
+
+$ xxd -l 48 files/message.enc
+00000000: 5361 6c74 6564 5f5f 103c 80c1 6634 855e  Salted__.<..f4.^
+00000010: 1fe9 048e 5a08 505a 9286 82fb f8a2 f841  ....Z.PZ.......A
+00000020: 718a d937 1d86 074f e658 afbf 27bf 432c  q..7...O.X..'.C,
+
+$ openssl enc -des-ede3-cbc -e -pbkdf2 -md sha256 -pass pass:tp1-mundiapolis-2026-throwaway -in files/message -out files/message_again.enc
+
+$ cmp -s files/message.enc files/message_again.enc
+Résultat : fichiers différents (sel aléatoire)
+$ sha256sum files/message.enc files/message_again.enc
+f33bc89d4d7444cf474e267a9c999928339cc688e2e7736ab72449f19b5ba18b  files/message.enc
+f24b541b8bcf1b5f570a88ca7229514f05b2dd196e12759681036c8b9904a08e  files/message_again.enc
+
