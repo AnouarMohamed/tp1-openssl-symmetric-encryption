@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.run_complete
+.capture_ready
+.capture_continue
+capture_*.py
+evidence/terminal_step*.txt
